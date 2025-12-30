@@ -5,7 +5,7 @@
 const ijprog = await (await fetch("./qrmaker.bas")).text();
 
 const openIchigoJamWeb = (prog) => {
-	const url = "https://fukuno.jig.jp/app/IchigoJam/#" + encodeURIComponent(prog);
+	const url = "https://ichigojam.github.io/web/#" + encodeURIComponent(prog);
 	window.open(url, "_blank");
 };
 
@@ -80,6 +80,7 @@ IchigoJam web 上でQRコード化します<br>
 <br>
 Related App: <a href=https://code4fukui.github.io/qrmaker/>qrmaker</a><br>
 LIB: <a href=https://qiita.com/mikecat_mixc/items/835c30a47459648e1951>IchigoJam でQRコード生成 #QRcode - Qiita</a> by <a href=https://x.com/mikecat_mixc>mikecat_mixc</a><br>
+<a href=https://github.com/IchigoJam/qrmaker-ichigojam/>src on GitHub</a><br>
 <br>
 <a href=https://www.qrcode.com/>QRコード</a>(R)は、<a href=https://www.denso-wave.com/>株式会社デンソーウェーブ</a>の登録商標です。<br>
 </div>
