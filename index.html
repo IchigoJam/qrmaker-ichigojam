@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>qrmaker on IchigoJam</title>
+<script type="module">
+// from [IchigoJam でQRコード生成 #QRcode - Qiita](https://qiita.com/mikecat_mixc/items/835c30a47459648e1951)
+const ijprog = await (await fetch("./qrmaker.bas")).text();
+
+const openIchigoJamWeb = (prog) => {
+	const url = "https://fukuno.jig.jp/app/IchigoJam/#" + encodeURIComponent(prog);
+	window.open(url, "_blank");
+};
+
+const hash = document.location.hash;
+if (hash.length > 1) {
+	txt.value = hash.substring(1);
+}
+
+onhashchange = () => {
+	txt.value = document.location.hash.substring(1);
+};
+btn.onclick = () => {
+	const bin = new TextEncoder().encode(txt.value);
+	if (bin.length > 17) {
+		alert("長さが17byte以上あるので生成できません。（長さ: " + bin.length + "）");
+		return;
+	}
+	//const s = ijprog + "CLS:?\"" + bin.map(i => String.fromCharCode(i)).join("") + "\":RUN\n";
+	const s = ijprog + "\nCLS:?\"" + txt.value + "\":RUN\n";
+	openIchigoJamWeb(s);
+};
+</script>
+<style>
+body {
+  font-family: sans-serif;
+	margin: 0px;
+	text-align: center;
+}
+#main {
+	width: 100%;
+	text-align: center;
+}
+#qr {
+	margin: 2em;
+}
+#qr canvas {
+	zoom: 10%;
+}
+#txt {
+	margin-top: 10px;
+	margin-bottom: 1em;
+	padding: 2px;
+	font-size: 100%;
+	width: 280px;
+}
+.credit {
+	font-size: 90%;
+}
+a {
+	color: gray !important;
+}
+button {
+	margin: 0 0 2em 0;
+}
+</style>
+</head>
+<body spellcheck="false">
+
+<h1>qrmaker IchigoJam</h1>
+<div id='main'>
+<input type="text" id="txt" placeholder="17byte以内 QRコード化したい文字列"><br>
+
+<button id=btn>IchigoJam web で生成する</botton>
+</div>
+
+<div id='credit'>
+<a href=https://x.com/mikecat_mixc>mikecat_mixc</a>氏による<br>
+「<a href=https://qiita.com/mikecat_mixc/items/835c30a47459648e1951>IchigoJam でQRコード生成 #QRcode - Qiita</a>」を使って、<br>
+IchigoJam web 上でQRコード化します<br>
+<br>
+普通のQRコード作成は「<a href=https://code4fukui.github.io/qrmaker/>qrmaker</a>」をどうぞ！<br>
+<br>
+Related App: <a href=https://code4fukui.github.io/qrmaker/>qrmaker</a><br>
+LIB: <a href=https://qiita.com/mikecat_mixc/items/835c30a47459648e1951>IchigoJam でQRコード生成 #QRcode - Qiita</a> by <a href=https://x.com/mikecat_mixc>mikecat_mixc</a><br>
+<br>
+<a href=https://www.qrcode.com/>QRコード</a>(R)は、<a href=https://www.denso-wave.com/>株式会社デンソーウェーブ</a>の登録商標です。<br>
+</div>
+
+</body>
+</html>
